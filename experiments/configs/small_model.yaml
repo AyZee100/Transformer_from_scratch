@@ -1,0 +1,38 @@
+# Variant: shrink d_model (128 -> 32) and d_ff (512 -> 128).
+# Hypothesis: smaller hidden size loses representational capacity. We
+# expect this run to either converge slower or plateau lower than the
+# baseline, demonstrating that model size matters.
+
+run_name: small_model
+
+data:
+  n_content: 16
+  min_len: 5
+  max_len: 10
+  train_size: 10000
+  val_size: 1000
+  batch_size: 64
+  train_seed: 0
+  val_seed: 1
+  num_workers: 0
+
+model:
+  d_model: 32             # <<< changed from 128
+  n_heads: 4              # 32 % 4 == 0
+  n_layers: 2
+  d_ff: 128               # <<< changed from 512 (still 4x d_model)
+  dropout: 0.1
+  share_embeddings: true
+
+optim:
+  betas: [0.9, 0.98]
+  eps: 1.0e-9
+  warmup_steps: 400
+  label_smoothing: 0.1
+  grad_clip: 1.0
+
+train:
+  epochs: 8
+  log_every: 50
+  eval_every_epoch: 1
+  seed: 42

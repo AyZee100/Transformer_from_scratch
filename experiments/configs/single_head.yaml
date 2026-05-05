@@ -1,0 +1,39 @@
+# Variant: single attention head (vs baseline's 4 heads).
+# Hypothesis: multi-head attention should outperform single-head,
+# because different heads can specialize on different parts of the
+# reverse mapping (e.g. one focusing on adjacent positions, another
+# on long-range mirroring).
+
+run_name: single_head
+
+data:
+  n_content: 16
+  min_len: 5
+  max_len: 10
+  train_size: 10000
+  val_size: 1000
+  batch_size: 64
+  train_seed: 0
+  val_seed: 1
+  num_workers: 0
+
+model:
+  d_model: 128
+  n_heads: 1            # <<< changed from 4
+  n_layers: 2
+  d_ff: 512
+  dropout: 0.1
+  share_embeddings: true
+
+optim:
+  betas: [0.9, 0.98]
+  eps: 1.0e-9
+  warmup_steps: 400
+  label_smoothing: 0.1
+  grad_clip: 1.0
+
+train:
+  epochs: 8
+  log_every: 50
+  eval_every_epoch: 1
+  seed: 42

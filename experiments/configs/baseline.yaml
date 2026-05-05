@@ -1,0 +1,42 @@
+# Baseline run for the reverse-sequence task (Step 10 / Step 11)
+# ---------------------------------------------------------------
+# This is the reference configuration. The hyperparameter sweep in Step 11
+# will create variants of this file with one or two settings changed.
+
+run_name: baseline
+
+# ---- Data ----
+data:
+  n_content: 16        # number of distinct content-token symbols
+  min_len: 5           # min content length per example
+  max_len: 10          # max content length per example
+  train_size: 10000    # examples per epoch
+  val_size: 1000
+  batch_size: 64
+  train_seed: 0
+  val_seed: 1
+  num_workers: 0       # CPU run; multiple workers add no benefit here
+
+# ---- Model (small Transformer sized for fast CPU training) ----
+model:
+  d_model: 128
+  n_heads: 4
+  n_layers: 2
+  d_ff: 512
+  dropout: 0.1
+  share_embeddings: true   # src and tgt share the same vocab here
+
+# ---- Optimizer & schedule ----
+optim:
+  betas: [0.9, 0.98]
+  eps: 1.0e-9
+  warmup_steps: 400
+  label_smoothing: 0.1
+  grad_clip: 1.0
+
+# ---- Training ----
+train:
+  epochs: 8
+  log_every: 50          # log to stdout / tensorboard every N steps
+  eval_every_epoch: 1    # run val + greedy-decode every N epochs
+  seed: 42

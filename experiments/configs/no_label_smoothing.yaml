@@ -1,0 +1,39 @@
+# Variant: turn label smoothing OFF (epsilon = 0.0).
+# Hypothesis: label smoothing prevents the model from being overly
+# confident. Without it, training loss may drop further but validation
+# loss / sequence accuracy may suffer or be noisier. Whichever way it
+# goes, the comparison is informative for the presentation.
+
+run_name: no_label_smoothing
+
+data:
+  n_content: 16
+  min_len: 5
+  max_len: 10
+  train_size: 10000
+  val_size: 1000
+  batch_size: 64
+  train_seed: 0
+  val_seed: 1
+  num_workers: 0
+
+model:
+  d_model: 128
+  n_heads: 4
+  n_layers: 2
+  d_ff: 512
+  dropout: 0.1
+  share_embeddings: true
+
+optim:
+  betas: [0.9, 0.98]
+  eps: 1.0e-9
+  warmup_steps: 400
+  label_smoothing: 0.0    # <<< changed from 0.1
+  grad_clip: 1.0
+
+train:
+  epochs: 8
+  log_every: 50
+  eval_every_epoch: 1
+  seed: 42

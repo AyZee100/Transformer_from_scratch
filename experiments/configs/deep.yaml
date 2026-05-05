@@ -1,0 +1,38 @@
+# Variant: doubled depth (n_layers 2 -> 4 in both encoder and decoder).
+# Hypothesis: extra depth gives the model more capacity to refine
+# representations layer by layer. On this toy task the gain may be
+# modest -- if so, that itself is the lesson (depth is not free).
+
+run_name: deep
+
+data:
+  n_content: 16
+  min_len: 5
+  max_len: 10
+  train_size: 10000
+  val_size: 1000
+  batch_size: 64
+  train_seed: 0
+  val_seed: 1
+  num_workers: 0
+
+model:
+  d_model: 128
+  n_heads: 4
+  n_layers: 4             # <<< changed from 2
+  d_ff: 512
+  dropout: 0.1
+  share_embeddings: true
+
+optim:
+  betas: [0.9, 0.98]
+  eps: 1.0e-9
+  warmup_steps: 400
+  label_smoothing: 0.1
+  grad_clip: 1.0
+
+train:
+  epochs: 8
+  log_every: 50
+  eval_every_epoch: 1
+  seed: 42
